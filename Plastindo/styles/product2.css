@@ -1,0 +1,163 @@
+html, body {
+  overflow-x: hidden;
+}
+
+.top-image {
+height: 150px; 
+width: 100%;
+object-fit:cover ;
+}
+
+.title-text {
+position: absolute;
+font-size: 28px;
+color:white;
+font-weight: bold;
+top: 65px;
+left: 110px;
+}
+
+.images {
+height: 350px;
+width: 400px;
+object-fit: cover;
+border-radius: 8px;
+
+}
+
+.all-product-text {
+    color: gray;
+}
+
+.images-contoh {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.page8 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: rgb(252, 65, 73);
+  height: 100px;
+  padding-left: 100px;
+}
+
+.spec-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 150px;
+  margin-bottom: 100px;
+  flex-direction: row;
+}
+
+.spec-section2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 100px;
+}
+
+.contoh-images {
+  display: flex;
+  flex-wrap: wrap; /* allow wrapping */
+  justify-content: center;
+  gap: 20px;
+}
+
+.page1 {
+    width: 500px; display: flex; flex-direction: column; gap: 20px
+}
+
+.top-page {
+    position: relative; margin-bottom: 70px; margin-top: 70px;
+}
+
+@media screen and (max-width: 768px) {
+.top-image {
+    height: 110px;
+}
+
+.title-text {
+    top: 50px;
+    left: 70px; 
+    font-size: 20px;
+}
+
+.spec-section {
+    flex-direction: column;
+    gap: 50px;           
+    margin-bottom: 50px; 
+    align-items: center;  
+    justify-content: center;
+}
+
+.images {
+    width: 90%;
+    height: auto;
+}
+
+  .contoh-images {
+    display: flex;
+    flex-wrap: wrap; /* allow them to wrap into rows */
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .images-contoh {
+    width: calc(50% - 70px);
+    height: auto;
+  }
+
+.page8 {
+    width: 100%;
+    height: auto;
+    padding: 20px 20px 20px 20px;
+}
+
+.contoh-produk-class {
+    margin-left: 65px;
+}
+}
+
+
+@media screen and (max-width: 480px) {
+
+.spec-section {
+gap: 30px;
+}
+
+.images-contoh {
+   width: 90%;
+}
+.contoh-images {
+    gap: 40px;
+}
+
+.contoh-produk-class {
+    margin-left: 80px;
+}
+
+.page1{
+    width: 80%;
+    gap: 20px;
+}
+
+.spec-section2 {
+    margin-bottom: 50px;
+}
+
+.top-page {
+    margin-bottom: 20px;
+}
+
+.title-text {
+    left: 40px;
+}
+
+}

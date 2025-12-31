@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html>
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles/header.css">
+<link rel="stylesheet" href="styles/menu.css">
+<head>
+
+</head>
+
+
+<body onload ="loadPage(`home.html`, document.querySelector('.header-text'))">
+
+<div class = "header" style="margin-bottom: 20px;">
+
+<div class = header-left>
+<img src = 'images/vector/logo.png' class="logo"onclick="loadPage(`home.html`, document.querySelector('.header-text')); window.scrollTo({ top: 0, behavior: 'smooth' });">
+</div>
+
+<div class="header-right">
+  <button class="header-text" onclick="loadPage(`home.html`, document.querySelector('.header-text')); window.scrollTo({ top: 0, behavior: 'smooth' });" >Beranda</button>
+  <button class="header-text" onclick="navigateTo('home.html', `product`,this)">Produk</button>
+  <button class ="header-text" onclick="navigateTo('home.html', `tentangkami`,this)">Tentang Kami</button>
+  <button class = "header-text" onclick="navigateTo('home.html', `kontakkami`,this)">Kontak Kami</button>
+
+  </div>
+
+<div class="hamburger" onclick="document.querySelector(`.nav`).classList.toggle(`active`)">
+  <span></span>
+  <span></span>
+  <span></span>
+  </div>
+
+</div>
+
+<nav class="nav">
+<button class="header-text" onclick="loadPage(`home.html`, document.querySelector('.header-text')); window.scrollTo({ top: 0, behavior: 'smooth' });s" >Beranda</button>
+  <button class="header-text" onclick="navigateTo('home.html', `product`,this)">Produk</button>
+  <button class ="header-text" onclick="navigateTo('home.html', `tentangkami`,this)">Tentang Kami</button>
+  <button class = "header-text" onclick="navigateTo('home.html', `kontakkami`,this)">Kontak Kami</button> 
+</nav>
+</div>
+
+
+
+
+<div id ="content"></div>
+
+
+
+<script>
+
+function navigateTo (page, sectionId, button) {
+    document.querySelector('.nav').classList.remove('active');
+  const content = document.getElementById(`content`);
+  const currentPage = content.getAttribute('data-current-page');
+    if (currentPage === page) {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  } else {
+    loadPage(page, button, () => {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+}
+
+
+function loadPage(page, button, callback) {
+  const content = document.getElementById('content');
+  const currentPage = content.getAttribute('data-current-page');
+
+  if (currentPage === page) {
+    if (callback) callback();
+    return;
+  }
+
+  fetch(page)
+    .then(res => res.text())
+    .then(data => {
+      content.innerHTML = data;
+      content.setAttribute('data-current-page', page);
+      window.scrollTo(0, 0);
+      if (callback) callback();
+    });
+
+  document.querySelectorAll('.header-text').forEach(btn => btn.classList.remove('active'));
+  if (button) button.classList.add('active');
+}
+ 
+window.addEventListener("load", function() {
+  document.body.classList.add("loaded");
+});
+
+</script>
+
+
+</body>
+
+
+
+
+</html>
